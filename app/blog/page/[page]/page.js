@@ -24,10 +24,7 @@ export default async function BlogPage({ params: paramsPromise }) {
   const { page: pageStr } = await paramsPromise
   const posts = await getAllFilesFrontMatter('blog')
   const page = parseInt(pageStr)
-  const initialDisplayPosts = posts.slice(
-    POSTS_PER_PAGE * (page - 1),
-    POSTS_PER_PAGE * page
-  )
+  const initialDisplayPosts = posts.slice(POSTS_PER_PAGE * (page - 1), POSTS_PER_PAGE * page)
   const pagination = {
     currentPage: page,
     totalPages: Math.ceil(posts.length / POSTS_PER_PAGE),
@@ -38,7 +35,7 @@ export default async function BlogPage({ params: paramsPromise }) {
       posts={posts}
       initialDisplayPosts={initialDisplayPosts}
       pagination={pagination}
-      title="All Posts"
+      title="Writing"
     />
   )
 }

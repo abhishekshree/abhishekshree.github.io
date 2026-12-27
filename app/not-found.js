@@ -10,12 +10,12 @@ export default function NotFound() {
   return (
     <div className="flex flex-col items-start justify-start md:justify-center md:items-center md:flex-row md:space-x-6 md:mt-24">
       <div className="pt-6 pb-8 space-x-2 md:space-y-5">
-        <h1 className="text-6xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 md:text-8xl md:leading-14 md:border-r-2 md:px-6">
+        <h1 className="font-serif text-5xl font-semibold leading-tight tracking-tight md:border-r md:px-6">
           404
         </h1>
       </div>
       <div className="max-w-md">
-        <p className="mb-4 text-xl font-bold leading-normal md:text-2xl">
+        <p className="mb-4 font-serif text-2xl font-semibold">
           Sorry I haven't made this page, yet.
         </p>
         <p className="mb-8">But dont worry, you can find plenty of other things on my homepage.</p>

@@ -3,7 +3,7 @@
     <channel>
         <title>Abhishek Shree</title>
         <link>https://abhishekshree.xyz/</link>
-        <description>I am an undergraduate at Indian Institute of Technology, Kanpur. Also I try to blog about the amazing stuff I come across.</description>
+        <description>I’m Abhishek Shree, a quant at QRT and an IITK grad. I work with derivatives, particularly options, and write a fair bit of Rust.</description>
         <lastBuildDate>Wed, 18 Nov 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>

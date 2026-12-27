@@ -1,3 +1,4 @@
+import 'katex/dist/katex.min.css'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -40,9 +41,7 @@ export async function generateMetadata({ params: paramsPromise }) {
 function blogPostingJsonLd(frontMatter, url) {
   const publishedAt = new Date(frontMatter.date).toISOString()
   const modifiedAt = new Date(frontMatter.lastmod || frontMatter.date).toISOString()
-  const images = frontMatter.images?.length
-    ? frontMatter.images
-    : [siteMetadata.socialBanner]
+  const images = frontMatter.images?.length ? frontMatter.images : [siteMetadata.socialBanner]
   const featuredImages = images.map((img) => ({
     '@type': 'ImageObject',
     url: img.includes('http') ? img : siteMetadata.siteUrl + img,
@@ -81,10 +80,7 @@ export default async function BlogSlugPage({ params: paramsPromise }) {
   const next = allPosts[postIndex - 1] || null
   const post = await getFileBySlug('blog', slug)
 
-  const jsonLd = blogPostingJsonLd(
-    post.frontMatter,
-    `${siteMetadata.siteUrl}/blog/${slug}`
-  )
+  const jsonLd = blogPostingJsonLd(post.frontMatter, `${siteMetadata.siteUrl}/blog/${slug}`)
 
   return (
     <>

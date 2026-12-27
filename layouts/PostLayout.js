@@ -1,8 +1,7 @@
 import Link from '@/components/Link'
 import PageTitle from '@/components/PageTitle'
-import SectionContainer from '@/components/SectionContainer'
 import Tag from '@/components/Tag'
-import siteMetdata from '@/data/siteMetadata'
+import siteMetadata from '@/data/siteMetadata'
 import ScrollToTop from '@/components/ScrollToTop'
 import PageCounter from '@/components/PageCounter'
 import UpvoteCounter from '@/components/UpvoteCounter'
@@ -11,122 +10,63 @@ import WalineComments from '@/components/WalineComments'
 const postDateTemplate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
 
 export default function PostLayout({ children, frontMatter, next, prev }) {
-  const { slug, fileName, date, title, tags } = frontMatter
+  const { slug, date, title, tags } = frontMatter
 
   return (
-    <SectionContainer>
+    <>
       <ScrollToTop />
-      <article>
-        <div className="xl:divide-y xl:divide-gray-200 xl:dark:divide-neutral-700">
-          <header className="pt-6 xl:pb-6">
-            <div className="space-y-1 text-center">
-              <dl className="space-y-10">
-                <div>
-                  <dt className="sr-only">Published on</dt>
-                  <dd className="text-base mono font-medium leading-6 text-gray-500 dark:text-gray-400">
-                    <time dateTime={date}>
-                      {new Date(date).toLocaleDateString(siteMetdata.locale, postDateTemplate)}
-                    </time>
-                    <span className="mx-2">|</span>
-                    <PageCounter path={`/blog/${slug}`} className="inline text-xs" />
-                    <span className="mx-2">|</span>
-                    <UpvoteCounter path={`/blog/${slug}`} />
-                  </dd>
-                </div>
-              </dl>
-              <div>
-                <PageTitle>{title}</PageTitle>
-              </div>
-            </div>
-          </header>
-          <div
-            className="pb-8 divide-y divide-gray-200 xl:divide-y-0 dark:divide-neutral-700 xl:grid xl:grid-cols-4 xl:gap-x-6"
-            style={{ gridTemplateRows: 'auto 1fr' }}
-          >
-            <dl className="pt-6 pb-10 xl:pt-11 xl:border-b xl:border-gray-200 xl:dark:border-neutral-700">
-              <dt className="sr-only">Authors</dt>
-              <dd>
-                <ul className="flex justify-center space-x-8 xl:block sm:space-x-12 xl:space-x-0 xl:space-y-8">
-                  <li className="flex items-center space-x-2">
-                    <img
-                      src={siteMetdata.image}
-                      alt="Abhishek Shree"
-                      className="w-10 h-10 rounded-full"
-                    />
-                    <dl className="text-sm font-medium leading-5 whitespace-nowrap">
-                      <dt className="sr-only">Name</dt>
-                      <dd className="text-gray-900 dark:text-gray-100">{siteMetdata.author}</dd>
-                      <dt className="sr-only">Facebook</dt>
-                      <dd>
-                        <Link
-                          href={siteMetdata.facebook}
-                          className="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-                        >
-                          {siteMetdata.facebook.replace(siteMetdata.facebook, '@Abhishek')}
-                        </Link>
-                      </dd>
-                    </dl>
-                  </li>
-                </ul>
-              </dd>
-            </dl>
-            <div className="divide-y divide-gray-200 dark:divide-neutral-700 xl:pb-0 xl:col-span-3 xl:row-span-2">
-              <div className="pt-10 pb-8 prose max-w-none dark:prose-invert">{children}</div>
-              <div className="pt-6 pb-6">
-                <WalineComments path={`/blog/${slug}`} />
-              </div>
-            </div>
-            <footer>
-              <div className="text-sm font-medium leading-5 divide-gray-200 xl:divide-y dark:divide-neutral-700 xl:col-start-1 xl:row-start-2">
-                {tags && (
-                  <div className="py-4 xl:py-8">
-                    <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
-                      Tags
-                    </h2>
-                    <div className="flex flex-wrap">
-                      {tags.map((tag) => (
-                        <Tag key={tag} text={tag} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {(next || prev) && (
-                  <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
-                    {prev && (
-                      <div>
-                        <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
-                          Previous Article
-                        </h2>
-                        <div className="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400">
-                          <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                    {next && (
-                      <div>
-                        <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
-                          Next Article
-                        </h2>
-                        <div className="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400">
-                          <Link href={`/blog/${next.slug}`}>{next.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div className="pt-4 xl:pt-8">
-                <Link
-                  href="/blog"
-                  className="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-                >
-                  &larr; Back to the blog
-                </Link>
-              </div>
-            </footer>
+      <article className="post-layout lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-x-12">
+        <header className="text-center">
+          <div className="meta mb-2">
+            <time dateTime={date}>
+              {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
+            </time>
+            <span className="mx-2">|</span>
+            <PageCounter path={`/blog/${slug}`} className="inline text-xs" />
+            <span className="mx-2">|</span>
+            <UpvoteCounter path={`/blog/${slug}`} />
           </div>
+          <PageTitle>{title}</PageTitle>
+        </header>
+        <div className="lg:col-start-1 min-w-0 ruled prose prose-lg max-w-none py-5 dark:prose-invert">
+          {children}
+        </div>
+        <nav
+          aria-label="Article navigation"
+          className="ruled space-y-5 py-5 text-sm lg:sticky lg:top-6 lg:col-start-2 lg:row-start-2 lg:self-start"
+        >
+          {tags?.length > 0 && (
+            <div>
+              <h2 className="muted mb-1">Tags</h2>
+              <div className="flex flex-wrap">
+                {tags.map((tag) => (
+                  <Tag key={tag} text={tag} />
+                ))}
+              </div>
+            </div>
+          )}
+          {[
+            [prev, 'Previous Article'],
+            [next, 'Next Article'],
+          ].map(
+            ([post, label]) =>
+              post && (
+                <div key={label}>
+                  <h2 className="muted mb-1">{label}</h2>
+                  <Link className="text-link" href={`/blog/${post.slug}`}>
+                    {post.title}
+                  </Link>
+                </div>
+              )
+          )}
+          <Link href="/blog" className="text-link block">
+            &larr; Back to the blog
+          </Link>
+        </nav>
+        <div className="ruled py-6 lg:col-start-1">
+          <WalineComments path={`/blog/${slug}`} />
         </div>
       </article>
-    </SectionContainer>
+    </>
   )
 }

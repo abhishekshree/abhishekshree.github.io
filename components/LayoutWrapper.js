@@ -1,56 +1,46 @@
 'use client'
 
-import siteMetadata from '@/data/siteMetadata'
+import { usePathname } from 'next/navigation'
 import headerNavLinks from '@/data/headerNavLinks'
-import Logo from '@/components/Logo'
 import Link from './Link'
-import SectionContainer from './SectionContainer'
 import Footer from './Footer'
-import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
 
-const LayoutWrapper = ({ children }) => {
+export default function LayoutWrapper({ children }) {
+  const pathname = usePathname()
   return (
-    <SectionContainer>
-      <div className="flex flex-col justify-between h-screen">
-        <header className="flex items-center justify-between py-10">
-          <div>
-            <Link href="/" aria-label="Abhishek's Blog">
-              <div className="flex items-center justify-between mono">
-                <div className="mr-3">
-                  <Logo />
-                </div>
-                {typeof siteMetadata.headerTitle === 'string' ? (
-                  <div className="hidden h-6 text-2xl font-semibold sm:block">
-                    {siteMetadata.headerTitle}
-                  </div>
-                ) : (
-                  siteMetadata.headerTitle
-                )}
-              </div>
+    <div className="mx-auto flex min-h-screen max-w-[808px] has-[.post-layout]:lg:max-w-[1064px] flex-col px-5 sm:px-6">
+      <a href="#main" className="sr-only focus:not-sr-only">
+        Skip to content
+      </a>
+      <header className="masthead">
+        <nav
+          aria-label="Main"
+          className="flex gap-3 min-[360px]:gap-5 sm:gap-7 text-sm font-medium"
+        >
+          {headerNavLinks.map(({ title, href }) => (
+            <Link
+              key={href}
+              className={href === '/' ? 'mr-auto' : undefined}
+              href={href}
+              aria-current={
+                pathname === href
+                  ? 'page'
+                  : pathname.startsWith(href + '/')
+                    ? 'location'
+                    : undefined
+              }
+            >
+              {title}
             </Link>
-          </div>
-          <div className="flex items-center text-base leading-5">
-            <div className="hidden sm:block">
-              {headerNavLinks.map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  className="m-1 text-gray-900 sm:m-4 dark:text-gray-100"
-                >
-                  <span className="strikethrough dark:strikethrough-dark">{link.title}</span>
-                </Link>
-              ))}
-            </div>
-            <ThemeSwitch />
-            <MobileNav />
-          </div>
-        </header>
-        <main className="mb-auto page-content">{children}</main>
-        <Footer />
-      </div>
-    </SectionContainer>
+          ))}
+        </nav>
+        <ThemeSwitch />
+      </header>
+      <main id="main" className="grow">
+        {children}
+      </main>
+      <Footer />
+    </div>
   )
 }
-
-export default LayoutWrapper

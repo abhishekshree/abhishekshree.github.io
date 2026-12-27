@@ -1,36 +1,41 @@
+import Link from '@/components/Link'
 import siteMetadata from '@/data/siteMetadata'
-import projectsData from '@/data/projectsData'
-import Card from '@/components/Card'
+import projects from '@/data/projectsData'
 
 export const metadata = {
   title: `Projects - ${siteMetadata.author}`,
-  description: siteMetadata.description,
+  description: 'Software, experiments and open-source contributions by Abhishek Shree.',
 }
 
 export default function Projects() {
+  const byYear = Object.groupBy(projects, (project) => project.year)
   return (
-    <div className="divide-y divide-gray-200 dark:divide-neutral-700">
-      <div className="pt-6 pb-8 space-y-2 md:space-y-5">
-        <h1 className="text-3xl mono font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-          Projects
-        </h1>
-        <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-          I like building things when I'm not. One may or may not find these on my resume.
-        </p>
-      </div>
-      <div className="container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {projectsData.map((d) => (
-            <Card
-              key={d.title}
-              title={d.title}
-              description={d.description}
-              imgSrc={d.imgSrc}
-              href={d.href}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
+    <>
+      <h1 className="page-title">Projects</h1>
+      {Object.keys(byYear)
+        .sort((a, b) => b - a)
+        .map((year) => (
+          <section key={year} className="ruled grid gap-3 py-6 sm:grid-cols-[5rem_1fr]">
+            <h2 className="meta pt-1">{year}</h2>
+            <ul className="space-y-5">
+              {byYear[year].map((project) => (
+                <li key={project.href}>
+                  <h3 className="entry-title">
+                    <Link className="text-link" href={project.href}>
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="muted mt-1">{project.description}</p>
+                  {project.sourceHref && (
+                    <Link className="text-link mt-1 inline-block text-sm" href={project.sourceHref}>
+                      {project.sourceLabel} ↗
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+    </>
   )
 }

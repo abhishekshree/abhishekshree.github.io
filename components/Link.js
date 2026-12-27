@@ -1,26 +1,23 @@
 import Link from 'next/link'
 
-const CustomLink = ({ href, ...rest }) => {
-  const isInternalLink = href && href.startsWith('/')
-  const isAnchorLink = href && href.startsWith('#')
-
-  if (isInternalLink) {
-    return <Link href={href} {...rest} />
+export default function CustomLink({ href, children, ...props }) {
+  if (href?.startsWith('/')) {
+    return (
+      <Link href={href} {...props}>
+        {children}
+      </Link>
+    )
   }
 
-  if (isAnchorLink) {
-    return <a href={href} {...rest} />
-  }
-
+  const external = /^https?:/.test(href)
   return (
     <a
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{ textDecoration: 'none' }}
       href={href}
-      {...rest}
-    />
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      {...props}
+    >
+      {children}
+    </a>
   )
 }
-
-export default CustomLink
