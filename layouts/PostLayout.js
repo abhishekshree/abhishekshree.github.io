@@ -19,7 +19,7 @@ export default function PostLayout({ children, frontMatter, next, prev }) {
   return (
     <>
       <ScrollToTop />
-      <article className="post-layout lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-x-12">
+      <article className="post-layout lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-x-8">
         <header className="text-left sm:text-center">
           <div className="meta mb-2">
             <time dateTime={date}>

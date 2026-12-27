@@ -9,7 +9,7 @@ import ThemeSwitch from './ThemeSwitch'
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname()
   return (
-    <div className="mx-auto flex min-h-screen max-w-[808px] has-[.post-layout]:lg:max-w-[1064px] flex-col px-5 sm:px-6">
+    <div className="mx-auto flex min-h-screen max-w-[808px] flex-col px-5 sm:px-6">
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
