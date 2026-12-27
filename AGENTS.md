@@ -1,89 +1,41 @@
-# AGENTS.md — abhishekshree.github.io
+# Repository Guidelines
 
-Personal portfolio / blog — Next.js (Pages Router) static export, deployed via GitHub Pages.
+## Project Structure
 
-## Quick start
+This portfolio and blog uses the Next.js App Router. GitHub Pages serves the static export from `out/`. Keep routes compatible with static builds.
 
-```bash
-nvm use              # Node 22
-npm install
-npm run dev          # localhost:3000
+- Define routes in `app/`. For example, edit `app/page.js` for the homepage and `app/work/page.js` for the work timeline.
+- Keep reusable React components in `components/`, page layouts in `layouts/`, and shared styles in `css/tailwind.css`.
+- Write posts in `data/blog/`. Use `data/projectsData.js` for projects and `data/siteMetadata.json` for site settings. Store public assets in `public/`.
+- Look in `lib/` for MDX and tag handling. The scripts in `scripts/` generate the RSS feed and sitemap.
+
+## Build and Development
+
+Run commands from the repository root.
+
+- `nvm use` selects Node.js 22 from `.nvmrc`.
+- `npm ci` installs the dependencies pinned in `package-lock.json`.
+- `npm run dev` starts the local site at `http://localhost:3000`.
+- `npm run build` generates RSS and the sitemap, then builds the static site. GitHub Actions runs this command before deployment.
+
+## Coding Style
+
+Use two spaces, single quotes, no semicolons, and ES5 trailing commas. Prettier uses a 100-character print width. Name React component files in PascalCase, such as `ThemeSwitch.js`. Follow Next.js conventions for `page.js` and `layout.js`. Use the configured import aliases, such as `@/components/Link`.
+
+## Testing and Review
+
+The repository has no automated test suite, test naming convention, or coverage threshold. Run ESLint and Prettier on changed files, then run the production build.
+
+```sh
+npx eslint app/page.js
+npx prettier --check app/page.js css/tailwind.css
+npm run build
 ```
 
-## Commands
+Check affected pages on mobile and desktop in both themes. For publishing changes, confirm that drafts stay out of the blog index, RSS feed, and sitemap.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Generate sitemap + `next build` |
-| `npm run export` / `npm run build-ssg` | Static build + `touch out/.nojekyll` (for GitHub Pages) |
-| `npm run deploy` | `gh-pages -d out -t true` (pushes `out/` to gh-pages branch) |
-| `node scripts/compose.js "Title" [ext]` | Scaffold a new `data/blog/title.mdx` (or .md) with frontmatter |
-| `npm run analyze` | Bundle analyzer (`ANALYZE=true next build`) |
+## Commits and Pull Requests
 
-No test framework, no explicit lint/format scripts. Configs exist (`.eslintrc.js`, `prettier.config.js`) — run via `npx eslint .` / `npx prettier --check .`.
+Keep each commit focused. Use a lowercase type and an imperative summary, such as `fix: keep draft posts out of the sitemap`. Explain the reason for substantial changes in the commit body.
 
-## Structure
-
-```
-pages/              Pages Router (no /app dir)
-  _app.js           ThemeProvider, MDXProvider, font vars, LayoutWrapper
-  _document.js      GoatCounter, Buy Me a Coffee, KaTeX, favicons
-  index.js          Home — avatar, bio, recent posts, education
-  blog.js           Blog list (paginated, 5/page)
-  blog/[slug].js    Single post — MDX, prev/next, RSS generation
-  projects.js       Projects grid (data/projectsData.js)
-  tags.js           Tag cloud
-  tags/[tag].js     Per-tag listing + RSS
-  work.js           Timeline work experience
-  contact.js        Email + social links
-  cv.js             Redirects to /static/cv/cv.pdf
-  ugp.js            Redirects to /static/ugp/ugp.pdf
-  404.js            404 page
-data/
-  blog/*.mdx        Blog posts (also supports .md)
-  siteMetadata.json Site-wide config (title, social links, etc.)
-  headerNavLinks.js Nav bar items
-  projectsData.js   Project cards (title, desc, img, href)
-components/         Reusable components (LayoutWrapper, SEO, Card, etc.)
-layouts/            ListLayout (blog list), PostLayout (single post)
-lib/                Utilities: mdx.js, tags.js, generate-rss.js, img-to-jsx.js, fonts.js
-css/tailwind.css    Tailwind v4 + @tailwindcss/typography + custom utilities
-scripts/            compose.js, generate-sitemap.js
-```
-
-## Key facts
-
-- **Static export** — `next.config.js` sets `output: 'export'`, all pages are SSG at build time. No SSR, no API routes.
-- **Path aliases** (`jsconfig.json`): `@/components/*`, `@/data/*`, `@/layouts/*`, `@/lib/*`, `@/css/*`
-- **Blog posts**: place `.mdx`/`.md` files in `data/blog/`. Frontmatter with `draft: true` hides them from lists (but still buildable at `/blog/slug`).
-- **Build auto-generates**: `public/sitemap.xml` via `scripts/generate-sitemap.js`, `public/feed.xml` and per-tag RSS during blog post builds.
-- **Images**: `next.config.js` sets `images.unoptimized: true` (static export requirement). Use `<img>` not `next/image` in practice.
-- **Fonts**: Inconsolata (body), JetBrains Mono (mono), Bree Serif (serif) via `next/font/google` with CSS variables.
-- **Theming**: `next-themes` with class-based dark mode (`.dark` class on `<html>`).
-
-## Prettier conventions
-
-```json
-{ "semi": false, "singleQuote": true, "printWidth": 100, "tabWidth": 2, "trailingComma": "es5" }
-```
-
-## Deployment
-
-`npm run deploy` pushes `out/` to the `gh-pages` branch via `gh-pages`. The GitHub Actions workflow (on remote) runs the build automatically.
-
-## External services (in `_document.js`)
-
-- **Analytics**: GoatCounter at `https://shree.goatcounter.com/count`
-- **Support**: Buy Me a Coffee widget (`data-id="abhishekshree"`)
-- **SEO**: Google site verification
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+In pull requests, describe the change, link related issues, and list the checks you ran. Include desktop and mobile screenshots for layout changes.
