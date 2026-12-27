@@ -30,8 +30,30 @@
   @apply px-5 py-3 font-mono text-sm font-bold text-gray-200 bg-neutral-700 rounded-t-sm;
 }
 
-.rehype-code-title + pre {
-  @apply mt-0 rounded-t-none;
+.rehype-code-title + .code-block {
+  margin-top: 0;
+}
+
+.rehype-code-title + .code-block pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.prose .code-block pre {
+  margin: 0;
+  padding-top: 2.5rem;
+  overflow-x: auto;
+}
+
+@media (max-width: 40rem) {
+  .prose .code-block pre {
+    padding: 2.25rem 0.75rem 0.75rem;
+  }
+  .post-layout .prose table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
 }
 
 .task-list-item:before {

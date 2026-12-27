@@ -3,28 +3,32 @@ import PageTitle from '@/components/PageTitle'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollToTop from '@/components/ScrollToTop'
-import PageCounter from '@/components/PageCounter'
-import UpvoteCounter from '@/components/UpvoteCounter'
-import WalineComments from '@/components/WalineComments'
+import { useState } from 'react'
+import dynamic from 'next/dynamic'
+
+const WalineComments = dynamic(() => import('@/components/WalineComments'), {
+  loading: () => <p className="meta">Loading comments…</p>,
+})
 
 const postDateTemplate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
 
 export default function PostLayout({ children, frontMatter, next, prev }) {
-  const { slug, date, title, tags } = frontMatter
+  const { slug, date, title, tags, readingMinutes } = frontMatter
+  const [loadComments, setLoadComments] = useState(false)
 
   return (
     <>
       <ScrollToTop />
       <article className="post-layout lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-x-12">
-        <header className="text-center">
+        <header className="text-left sm:text-center">
           <div className="meta mb-2">
             <time dateTime={date}>
               {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
             </time>
-            <span className="mx-2">|</span>
-            <PageCounter path={`/blog/${slug}`} className="inline text-xs" />
-            <span className="mx-2">|</span>
-            <UpvoteCounter path={`/blog/${slug}`} />
+            <span aria-hidden="true" className="mx-2">
+              ·
+            </span>
+            <span className="whitespace-nowrap">{readingMinutes} min read</span>
           </div>
           <PageTitle>{title}</PageTitle>
         </header>
@@ -63,9 +67,16 @@ export default function PostLayout({ children, frontMatter, next, prev }) {
             &larr; Back to the blog
           </Link>
         </nav>
-        <div className="ruled py-6 lg:col-start-1">
-          <WalineComments path={`/blog/${slug}`} />
-        </div>
+        <details
+          key={slug}
+          className="ruled min-w-0 py-4 open:[&>summary]:mb-4 lg:col-start-1"
+          onToggle={(event) => {
+            if (event.currentTarget.open) setLoadComments(true)
+          }}
+        >
+          <summary className="muted cursor-pointer text-sm">Comments</summary>
+          {loadComments && <WalineComments path={`/blog/${slug}`} />}
+        </details>
       </article>
     </>
   )
