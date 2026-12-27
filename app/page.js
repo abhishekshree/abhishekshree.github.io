@@ -87,7 +87,7 @@ export default async function About() {
       <div className="home-columns">
         <section>
           <div className="section-head">
-            <h2>Writing</h2>
+            <h2>Lately</h2>
             <Link href="/blog" className="text-link">
               All writing →
             </Link>
