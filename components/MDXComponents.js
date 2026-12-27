@@ -1,4 +1,3 @@
-// import Image from 'next/image'
 import CustomLink from './Link'
 import Mermaid from './Mermaid'
 
