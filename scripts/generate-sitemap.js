@@ -1,4 +1,5 @@
 const fs = require('fs')
+const matter = require('gray-matter')
 const globby = require('globby')
 const prettier = require('prettier')
 const siteMetadata = require('../data/siteMetadata.json')
@@ -17,6 +18,7 @@ const siteMetadata = require('../data/siteMetadata.json')
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             ${pages
               .filter((page) => !page.includes('['))
+              .filter((page) => !page.startsWith('data/') || !matter.read(page).data.draft)
               .map((page) => {
                 let path = page
                   .replace('app/', '')

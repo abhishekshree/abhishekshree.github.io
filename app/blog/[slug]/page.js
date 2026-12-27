@@ -23,6 +23,8 @@ export async function generateMetadata({ params: paramsPromise }) {
   const { data } = matter(source)
 
   return {
+    alternates: { canonical: `/blog/${slug}` },
+    robots: data.draft ? { index: false } : undefined,
     title: `${data.title} - ${siteMetadata.author}`,
     description: data.summary || siteMetadata.description,
     openGraph: {
