@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@fontsource-variable/newsreader@6.0.1'
+overrides:
+  'refractor>prismjs': ^1.30.0
