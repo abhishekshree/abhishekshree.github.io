@@ -162,8 +162,11 @@ export default function Work() {
         <div key={firm.company} className="ruled py-4">
           <details className="group">
             <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-              <div className="grid grid-cols-[4rem_1fr] items-baseline gap-x-3 gap-y-1 sm:grid-cols-[5rem_1fr_auto]">
-                <span className="text-link flex items-center gap-1 text-sm">
+              <div className="grid items-baseline gap-y-1 sm:grid-cols-[10rem_1fr] sm:gap-x-6">
+                <span className="meta">{firm.dates}</span>
+                <h2 className="entry-title">{firm.company}</h2>
+                <p className="muted">{firm.summary}</p>
+                <span className="text-link flex items-center gap-1 justify-self-start text-sm sm:col-start-1 sm:row-start-2">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 12 12"
@@ -173,13 +176,10 @@ export default function Work() {
                   </svg>
                   Details
                 </span>
-                <h2 className="entry-title">{firm.company}</h2>
-                <span className="meta col-start-2 sm:col-start-3">{firm.dates}</span>
-                <p className="muted col-start-2 col-end-[-1]">{firm.summary}</p>
               </div>
             </summary>
 
-            <div className="mt-5 space-y-6 sm:pl-[5.75rem]">
+            <div className="mt-5 space-y-6 sm:ml-46">
               {firm.roles.map((role) => (
                 <section
                   key={`${role.role}-${role.dates}`}
@@ -200,7 +200,7 @@ export default function Work() {
             </div>
           </details>
           {firm.blogLink && (
-            <p className="mt-2 ml-[4.75rem] sm:ml-[5.75rem]">
+            <p className="mt-2 sm:ml-46">
               <Link href={firm.blogLink} className="text-link">
                 How we built the recruitment platform →
               </Link>
