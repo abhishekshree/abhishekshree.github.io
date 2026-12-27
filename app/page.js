@@ -3,7 +3,7 @@ import { getAllFilesFrontMatter } from '@/lib/mdx'
 import Link from '@/components/Link'
 
 export const metadata = {
-  title: 'Abhishek Shree | Quant at QRT',
+  title: 'Abhishek Shree',
   alternates: { canonical: '/' },
   description: siteMetadata.description,
 }
@@ -38,13 +38,13 @@ export default async function About() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="profile">
-        <div className="flex items-center gap-4 md:block">
+        <div className="sr-only md:not-sr-only">
           <img
             src={siteMetadata.image}
             width="718"
             height="584"
             alt=""
-            className="h-auto w-[min(34vw,10rem)] shrink-0 rounded-lg object-cover md:mb-4 md:size-52"
+            className="mb-4 size-52 rounded-lg object-cover"
           />
           <div>
             <h1 className="font-serif text-xl min-[360px]:text-2xl font-bold tracking-tight">
@@ -57,15 +57,33 @@ export default async function About() {
           </div>
         </div>
         <div className="intro">
+          <img
+            src={siteMetadata.image}
+            width="112"
+            height="112"
+            alt=""
+            className="float-right mb-2 ml-3 size-28 rounded-lg object-cover md:hidden"
+          />
           <h2 className="mb-2 font-serif text-2xl font-semibold tracking-tight">Namaste!</h2>
-          <p>I’m a quant at QRT. Before that, I did my undergrad at IIT Kanpur.</p>
+          <p>
+            I’m a quant at QRT. As an undergrad at IITK, I studied a bit of econ and stats, made
+            robots sink{' '}
+            <Link className="dotted-link" href="https://www.youtube.com/watch?v=jmPLSV7gSB0">
+              (on purpose)
+            </Link>
+            , and got into{' '}
+            <Link className="dotted-link" href="/ugp">
+              optimisation
+            </Link>
+            .
+          </p>
           <p>
             Nowadays, I spend most of my time working with derivatives, particularly options,
-            writing a fair bit of Rust, and trying to figure out why markets behave the way they do.
+            writing Rust, and trying to figure out why markets behave the way they do.
           </p>
           <p>
             I read at a concerningly fast pace. With LLMs doing most of the grunt work these days,
-            I’ve had more time for philosophy. Send me your book recommendations on{' '}
+            I’ve had more time for philosophy. Send me your recommendations on{' '}
             <Link
               className="text-link"
               href="https://fable.co/fabler/abhishek-513617155963?referralID=bSgrFbULD7"
@@ -75,8 +93,7 @@ export default async function About() {
             .
           </p>
           <p>
-            In a past life, I dabbled in math (mostly abstract) through coursework and the odd
-            puzzle. I also consume a lot of pop culture, love to travel and{' '}
+            I also consume a lot of pop culture, love to travel and{' '}
             <Link className="dotted-link" href="/photography">
               click pictures
             </Link>{' '}
