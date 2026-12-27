@@ -51,14 +51,14 @@ export default async function About() {
               {siteMetadata.author}
             </h1>
             <p className="muted mt-1 text-sm">
-              quant at QRT, <br />
+              quant at QRT <br />
               prev. undergrad at IITK
             </p>
           </div>
         </div>
         <div className="intro">
           <h2 className="mb-2 font-serif text-2xl font-semibold tracking-tight">Namaste!</h2>
-          <p>I’m a quant at QRT. Before that, I did my undergrad at IITK.</p>
+          <p>I’m a quant at QRT. Before that, I did my undergrad at IIT Kanpur.</p>
           <p>
             Nowadays, I spend most of my time working with derivatives, particularly options,
             writing a fair bit of Rust, and trying to figure out why markets behave the way they do.
