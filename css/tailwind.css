@@ -164,7 +164,7 @@ body {
   .profile {
     grid-template-columns: 13rem 1fr;
     gap: 2rem;
-    align-items: center;
+    align-items: start;
   }
 }
 

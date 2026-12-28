@@ -64,10 +64,12 @@ export default async function About() {
             alt=""
             className="float-right mb-2 ml-3 size-28 rounded-lg object-cover md:hidden"
           />
-          <h2 className="mb-2 font-serif text-2xl font-semibold tracking-tight">Namaste!</h2>
+          <h2 className="mb-3 font-serif text-[1.65rem] leading-8 font-semibold tracking-tight">
+            Namaste!
+          </h2>
           <p>
-            I’m a quant at QRT. As an undergrad at IITK, I studied a bit of econ and stats, made
-            robots sink{' '}
+            I’m a quant at QRT. Before that, I was an undergrad at IIT Kanpur, where I studied a bit
+            of econ and stats, made robots sink{' '}
             <Link className="dotted-link" href="https://www.youtube.com/watch?v=jmPLSV7gSB0">
               (on purpose)
             </Link>
