@@ -6,7 +6,7 @@ import siteMetadata from '@/data/siteMetadata'
 export const metadata = {
   title: `Art/No-Art? - ${siteMetadata.author}`,
   description: 'Photographs and the camera and lenses I use.',
-  alternates: { canonical: '/photography' },
+  alternates: { canonical: '/art' },
 }
 
 const gear = [

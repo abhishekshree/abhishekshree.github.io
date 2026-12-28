@@ -94,7 +94,7 @@ export default async function About() {
           </p>
           <p>
             I also consume a lot of pop culture, love to travel and{' '}
-            <Link className="dotted-link" href="/photography">
+            <Link className="dotted-link" href="/art">
               click pictures
             </Link>{' '}
             now and then.

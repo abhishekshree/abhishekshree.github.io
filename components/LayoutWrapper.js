@@ -8,7 +8,7 @@ import ThemeSwitch from './ThemeSwitch'
 
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname()
-  const isPhotography = pathname === '/photography'
+  const isPhotography = pathname === '/art'
   return (
     <div
       className={`mx-auto flex min-h-screen flex-col px-5 sm:px-6 ${
