@@ -1,9 +1,11 @@
 import Link from '@/components/Link'
+import PhotographyGallery from '@/components/PhotographyGallery'
+import photos from '@/data/photography.json'
 import siteMetadata from '@/data/siteMetadata'
 
 export const metadata = {
   title: `Art/No-Art? - ${siteMetadata.author}`,
-  description: 'The camera and lenses I use for photography.',
+  description: 'Photographs and the camera and lenses I use.',
   alternates: { canonical: '/photography' },
 }
 
@@ -29,26 +31,17 @@ export default function Photography() {
   return (
     <>
       <h1 className="page-title">Art/No-Art?</h1>
-      <table className="w-full text-left text-[0.9375rem]">
-        <caption className="pb-2 text-left font-serif text-2xl font-semibold tracking-tight">
-          Gear
-        </caption>
-        <tbody>
-          {gear.map(({ type, name, href }) => (
-            <tr key={href} className="ruled align-baseline">
-              <th scope="row" className="muted w-1/3 py-3 pr-4 text-sm font-normal sm:w-44">
-                {type}
-              </th>
-              <td className="py-3">
-                <Link className="dotted-link" href={href}>
-                  {name}
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="ruled muted pt-5 font-serif text-lg italic">More coming soon…</p>
+      <ul aria-label="Gear" className="photography-gear muted">
+        {gear.map(({ type, name, href }) => (
+          <li key={href}>
+            <Link className="dotted-link" href={href}>
+              <span className="sr-only">{type} </span>
+              {name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <PhotographyGallery photos={photos} />
     </>
   )
 }

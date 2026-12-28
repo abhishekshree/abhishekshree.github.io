@@ -8,8 +8,13 @@ import ThemeSwitch from './ThemeSwitch'
 
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname()
+  const isPhotography = pathname === '/photography'
   return (
-    <div className="mx-auto flex min-h-screen max-w-[808px] flex-col px-5 sm:px-6">
+    <div
+      className={`mx-auto flex min-h-screen flex-col px-5 sm:px-6 ${
+        isPhotography ? 'photography-layout' : 'max-w-[808px]'
+      }`}
+    >
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>

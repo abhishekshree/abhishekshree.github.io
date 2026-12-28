@@ -282,3 +282,145 @@ a:hover {
     margin-top: 0.75rem;
   }
 }
+
+.photography-layout {
+  width: 100%;
+  max-width: 1080px;
+}
+
+.photography-layout > :is(header, footer) {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.photography-layout .page-title {
+  text-align: center;
+  margin-block: 1.5rem 0.5rem;
+}
+
+.photography-gear {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.25rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.photography-grid,
+.photography-row,
+.photography-column {
+  display: flex;
+  gap: 4px;
+}
+
+.photography-grid,
+.photography-column {
+  flex-direction: column;
+}
+
+.photography-column {
+  min-width: 0;
+  flex: var(--fraction) 0 0px;
+}
+
+/* Single images span the gap between the two images in a stacked column. */
+.photography-column:has(> :only-child) {
+  flex-basis: calc(4px * var(--column-ratio));
+}
+
+.photography-tile {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background: var(--rule);
+  cursor: zoom-in;
+}
+
+.photography-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photography-viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.photography-viewer-inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.photography-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.photography-viewer-bar button {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.photography-viewer-bar button:hover {
+  color: var(--accent);
+}
+
+.photography-viewer-photo {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.photography-viewer-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body:has(.photography-viewer[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 40rem) {
+  .photography-layout {
+    padding-inline: 0.75rem;
+  }
+
+  .photography-grid {
+    flex-flow: row wrap;
+    gap: 3px;
+  }
+
+  .photography-row,
+  .photography-column {
+    display: contents;
+  }
+
+  .photography-tile {
+    width: auto;
+    flex: 1 0 calc(var(--mobile-width) - 0.1px);
+  }
+}
