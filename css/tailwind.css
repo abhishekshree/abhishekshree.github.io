@@ -309,42 +309,61 @@ a:hover {
   text-align: center;
 }
 
-.photography-grid,
-.photography-row,
-.photography-column {
+.photography-track {
+  position: relative;
+  --height: clamp(240px, 100svh - 350px, 710px);
+  overflow: hidden;
+}
+
+.photography-strip {
   display: flex;
-  gap: 4px;
-}
-
-.photography-grid,
-.photography-column {
-  flex-direction: column;
+  height: var(--height);
+  touch-action: pan-y pinch-zoom;
+  will-change: transform;
 }
 
 .photography-column {
+  margin-right: 4px;
+  flex: 0 0 min(100%, calc((var(--height) - var(--gap)) * var(--column)));
   min-width: 0;
-  flex: var(--fraction) 0 0px;
-}
-
-/* Single images span the gap between the two images in a stacked column. */
-.photography-column:has(> :only-child) {
-  flex-basis: calc(4px * var(--column-ratio));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
 }
 
 .photography-tile {
   width: 100%;
-  aspect-ratio: var(--ratio);
-  min-width: 0;
-  max-width: 100%;
-  padding: 0;
   background: var(--rule);
   cursor: zoom-in;
 }
 
 .photography-tile img {
-  display: block;
   width: 100%;
   height: auto;
+}
+
+.photography-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.photography-controls button {
+  min-width: 48px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.photography-controls button[aria-label] {
+  font-size: 1.4rem;
+}
+
+.photography-controls button:hover {
+  color: var(--accent);
 }
 
 .photography-viewer {
@@ -404,23 +423,59 @@ body:has(.photography-viewer[open]) {
   overflow: hidden;
 }
 
+@media (min-width: 64rem) {
+  .photography-viewer {
+    width: fit-content;
+    height: fit-content;
+    background: transparent;
+    overflow: visible;
+    transform: translateY(1.25rem);
+  }
+
+  .photography-viewer::backdrop {
+    background: rgb(12 15 20 / 55%);
+    backdrop-filter: blur(8px);
+  }
+
+  .photography-viewer-inner {
+    height: auto;
+    grid-template-rows: auto 4.5rem;
+    padding: 1rem 1rem 0;
+    gap: 0;
+    background: color-mix(in srgb, var(--paper) 76%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 16px 60px rgb(0 0 0 / 24%),
+      inset 0 0 0 1px rgb(255 255 255 / 24%);
+  }
+
+  .photography-viewer-bar:first-child {
+    position: absolute;
+    inset: auto 0 100%;
+    color: white;
+  }
+
+  .photography-viewer-bar:first-child button:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .photography-viewer-photo img {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: min(80vw, 1200px);
+    max-height: min(72svh, 900px, 100svh - 10rem);
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 40rem) {
   .photography-layout {
     padding-inline: 0.75rem;
   }
 
-  .photography-grid {
-    flex-flow: row wrap;
-    gap: 3px;
-  }
-
-  .photography-row,
-  .photography-column {
-    display: contents;
-  }
-
-  .photography-tile {
-    width: auto;
-    flex: 1 0 calc(var(--mobile-width) - 0.1px);
+  .photography-track {
+    --height: clamp(240px, 100svh - 365px, 100vw * 1.5);
   }
 }

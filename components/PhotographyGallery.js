@@ -2,75 +2,147 @@
 
 /* eslint-env es6 */
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures'
 
-function buildRows(photos) {
-  const rows = []
-  let row = []
-  for (let index = 0; index < photos.length; index++) {
-    const indices = [index]
-    if (photos[index].stackWithNext && index + 1 < photos.length) {
-      index++
-      indices.push(index)
-    }
-
-    // A stack shares one width, so its scaled heights add together.
-    const height = indices.reduce((sum, i) => sum + photos[i].height / photos[i].width, 0)
-    row.push({ indices, ratio: 1 / height })
-    if (photos[index].rowEnd || row.length === 4) {
-      rows.push(row)
-      row = []
-    }
+function buildColumns(photos) {
+  const columns = []
+  const wide = (photo) => photo && photo.width > photo.height
+  for (let i = 0; i < photos.length; i++) {
+    const indices = [i]
+    if (wide(photos[i]) && wide(photos[i + 1])) indices.push(++i)
+    const ratio = 1 / indices.reduce((sum, j) => sum + photos[j].height / photos[j].width, 0)
+    columns.push({ indices, ratio })
   }
-  if (row.length) rows.push(row)
-  return rows
+  return columns
 }
 
-function mobileWidths(photos) {
-  const ratios = photos.map(({ width, height }) => width / height)
-  const widths = []
-  for (let i = 0; i < ratios.length; i++) {
-    if (photos[i].stackWithNext || (ratios[i] <= 1 && ratios[i + 1] <= 1)) {
-      const sum = ratios[i] + ratios[i + 1]
-      widths.push(ratios[i] / sum, ratios[i + 1] / sum)
-      i++
-    } else {
-      widths.push(1)
-    }
+// Let the compositor move the strip even while the main thread is busy.
+function startDrift(carousel, previousProgress) {
+  const engine = carousel.internalEngine()
+  const { length } = engine.limit
+  const speed = 16
+  const duration = (length / speed) * 1000
+  const delay = -(previousProgress ?? carousel.scrollProgress()) * duration
+  const timing = { duration, delay, iterations: Infinity }
+  engine.animation.stop()
+
+  const strip = carousel
+    .containerNode()
+    .animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${length}px)` }], timing)
+
+  // Move the leading columns to the far end while they are offscreen.
+  // Their clocks match the strip so the loop needs no JavaScript reset.
+  const leading = carousel
+    .slideNodes()
+    .filter((slide) => slide.offsetLeft < carousel.rootNode().clientWidth)
+  const wraps = leading.map((slide) =>
+    slide.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${length}px)` }], {
+      ...timing,
+      easing: 'steps(2, jump-none)',
+    })
+  )
+
+  return () => {
+    const progress = strip.effect.getComputedTiming().progress
+    strip.cancel()
+    wraps.forEach((animation) => animation.cancel())
+    if (progress === null || engine !== carousel.internalEngine()) return progress
+    // Hand the exact visible position back to Embla for dragging and navigation.
+    engine.scrollBody.useDuration(0)
+    engine.scrollTo.distance(-progress * length - engine.target.get(), false)
   }
-  return widths
 }
 
 export default function PhotographyGallery({ photos }) {
-  const gallery = useRef(null)
+  const [gallery, carousel] = useEmblaCarousel({ align: 'start', loop: true, dragFree: true }, [
+    WheelGesturesPlugin(),
+  ])
   const dialog = useRef(null)
   const opener = useRef(null)
   const [selected, setSelected] = useState(null)
-  const [visiblePhotos, setVisiblePhotos] = useState(
-    () => new Set(photos.slice(0, 3).map((photo) => photo.id))
-  )
+  const [loaded, setLoaded] = useState(() => new Set([0, 1, 2]))
+  const [playing, setPlaying] = useState(false)
+  const stopDrift = useRef(null)
   const photo = photos[selected]
-  const rows = buildRows(photos)
-  const mobile = mobileWidths(photos)
+  const columns = buildColumns(photos)
 
   useEffect(() => {
+    if (!carousel) return
+    const track = carousel.rootNode()
     const observer = new IntersectionObserver(
       (entries) => {
         const nearby = entries.filter((entry) => entry.isIntersecting)
         if (!nearby.length) return
-        setVisiblePhotos(
-          (current) => new Set([...current, ...nearby.map(({ target }) => target.dataset.photoId)])
-        )
-        nearby.forEach(({ target }) => observer.unobserve(target))
+        setLoaded((previous) => {
+          const next = new Set(previous)
+          for (const { target } of nearby) next.add(Number(target.dataset.index))
+          return next
+        })
+        for (const { target } of nearby) observer.unobserve(target)
       },
-      { rootMargin: '320px 0px' }
+      { root: track, rootMargin: '0px 480px' }
     )
-    gallery.current.querySelectorAll('[data-photo-id]').forEach((tile) => observer.observe(tile))
+    track.querySelectorAll('[data-index]').forEach((tile) => observer.observe(tile))
     return () => observer.disconnect()
+  }, [carousel])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    function updateMotion() {
+      setPlaying(!media.matches)
+    }
+    updateMotion()
+    media.addEventListener('change', updateMotion)
+    return () => media.removeEventListener('change', updateMotion)
   }, [])
 
   useEffect(() => {
+    if (!carousel || !playing || selected !== null) return
+    function start() {
+      const previousProgress = stopDrift.current?.()
+      stopDrift.current = startDrift(carousel, previousProgress)
+    }
+    function stop() {
+      stopDrift.current?.()
+      stopDrift.current = null
+    }
+    start()
+    carousel.on('reInit', start).on('pointerDown', stop).on('slideFocusStart', stop)
+    return () => {
+      carousel.off('reInit', start).off('pointerDown', stop).off('slideFocusStart', stop)
+      stop()
+    }
+  }, [carousel, playing, selected])
+
+  const step = useCallback(
+    (direction) => {
+      if (!carousel) return
+      setPlaying(false)
+      stopDrift.current?.()
+      stopDrift.current = null
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (direction > 0) carousel.scrollNext(reduced)
+      else carousel.scrollPrev(reduced)
+    },
+    [carousel]
+  )
+
+  useEffect(() => {
+    function navigate(event) {
+      if (dialog.current.open || event.altKey || event.metaKey || event.ctrlKey) return
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      event.preventDefault()
+      step(event.key === 'ArrowLeft' ? -1 : 1)
+    }
+    window.addEventListener('keydown', navigate)
+    return () => window.removeEventListener('keydown', navigate)
+  }, [step])
+
+  useEffect(() => {
     if (selected !== null && !dialog.current.open) {
+      dialog.current.closedBy = 'any'
       dialog.current.showModal()
     }
   }, [selected])
@@ -91,7 +163,7 @@ export default function PhotographyGallery({ photos }) {
     }
   }
 
-  function renderTile(index, fraction) {
+  function renderTile(index, ratio) {
     const item = photos[index]
     const image = (
       <img
@@ -101,10 +173,11 @@ export default function PhotographyGallery({ photos }) {
             ? `${item.small} ${item.smallWidth}w, ${item.src} ${item.previewWidth}w`
             : undefined
         }
-        sizes={`(max-width: 640px) calc(${mobile[index]} * (100vw - 24px)), calc(${fraction} * min(100vw - 48px, 1032px))`}
+        sizes={`auto, min(100vw, calc(${ratio} * clamp(240px, 100svh - 350px, 710px)))`}
         width={item.width}
         height={item.height}
         alt={item.alt}
+        loading={index >= 3 ? 'lazy' : 'eager'}
         decoding="async"
       />
     )
@@ -112,40 +185,53 @@ export default function PhotographyGallery({ photos }) {
       <button
         key={item.id}
         type="button"
-        data-photo-id={item.id}
+        data-index={index}
         className="photography-tile"
-        style={{
-          '--ratio': item.width / item.height,
-          '--mobile-width': mobile[index] === 1 ? '100%' : `calc(${mobile[index]} * (100% - 3px))`,
-        }}
+        style={{ aspectRatio: item.width / item.height }}
         aria-label={`View ${item.alt.toLowerCase()}`}
         onClick={(event) => open(index, event)}
       >
-        {visiblePhotos.has(item.id) ? image : <noscript>{image}</noscript>}
+        {loaded.has(index) ? image : <noscript>{image}</noscript>}
       </button>
     )
   }
 
   return (
     <>
-      <div ref={gallery} className="photography-grid" aria-label="Photography gallery">
-        {rows.map((row) => {
-          const total = row.reduce((sum, column) => sum + column.ratio, 0)
-          return (
-            <div className="photography-row" key={row[0].indices[0]}>
-              {row.map(({ indices, ratio }) => (
-                <div
-                  className="photography-column"
-                  key={indices[0]}
-                  style={{ '--column-ratio': ratio, '--fraction': ratio / total }}
-                >
-                  {indices.map((index) => renderTile(index, ratio / total))}
-                </div>
-              ))}
-            </div>
-          )
-        })}
-      </div>
+      <section aria-label="Photography gallery" aria-roledescription="carousel">
+        <div
+          ref={gallery}
+          className="photography-track"
+          onPointerDown={() => setPlaying(false)}
+          onFocus={() => setPlaying(false)}
+          onWheel={(event) => {
+            if (event.deltaX) setPlaying(false)
+          }}
+        >
+          <div className="photography-strip">
+            {columns.map(({ indices, ratio }) => (
+              <div
+                className="photography-column"
+                key={indices[0]}
+                style={{ '--column': ratio, '--gap': indices.length > 1 ? '4px' : '0px' }}
+              >
+                {indices.map((index) => renderTile(index, ratio))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="photography-controls">
+          <button type="button" aria-label="Previous column" onClick={() => step(-1)}>
+            ←
+          </button>
+          <button type="button" onClick={() => setPlaying(!playing)}>
+            {playing ? 'Pause' : 'Play'}
+          </button>
+          <button type="button" aria-label="Next column" onClick={() => step(1)}>
+            →
+          </button>
+        </div>
+      </section>
       <dialog
         ref={dialog}
         aria-label="Photograph viewer"
@@ -153,7 +239,7 @@ export default function PhotographyGallery({ photos }) {
         onKeyDown={handleKeyDown}
         onClose={() => {
           setSelected(null)
-          opener.current?.focus()
+          opener.current?.focus({ preventScroll: true })
         }}
       >
         {photo && (

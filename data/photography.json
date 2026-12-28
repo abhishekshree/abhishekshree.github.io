@@ -19,8 +19,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF1291.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF1291.JPG.webp",
-    "stackWithNext": true
+    "full": "/static/photography/full/DSCF1291.JPG.webp"
   },
   {
     "id": "DSCF1724.JPG",
@@ -31,8 +30,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF1724.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF1724.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF1724.JPG.webp"
   },
   {
     "id": "DSCF1313.JPG",
@@ -65,8 +63,7 @@
     "previewWidth": 1039,
     "small": "/static/photography/small/DSCF1247.JPG.webp",
     "smallWidth": 554,
-    "full": "/static/photography/full/DSCF1247.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF1247.JPG.webp"
   },
   {
     "id": "IMG_2717.HEIC",
@@ -99,8 +96,7 @@
     "previewWidth": 913,
     "small": "/static/photography/small/IMG_2633.HEIC.webp",
     "smallWidth": 487,
-    "full": "/static/photography/full/IMG_2633.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_2633.HEIC.webp"
   },
   {
     "id": "DSCF1238.JPG",
@@ -133,8 +129,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF1722.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF1722.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF1722.JPG.webp"
   },
   {
     "id": "DSCF1733.JPG",
@@ -145,8 +140,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF1733.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF1733.JPG.webp",
-    "stackWithNext": true
+    "full": "/static/photography/full/DSCF1733.JPG.webp"
   },
   {
     "id": "DSCF1604.JPG",
@@ -179,8 +173,7 @@
     "previewWidth": 800,
     "small": "/static/photography/small/DSCF1665.JPG.webp",
     "smallWidth": 427,
-    "full": "/static/photography/full/DSCF1665.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF1665.JPG.webp"
   },
   {
     "id": "IMG_2897.HEIC",
@@ -224,8 +217,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_3032.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_3032.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_3032.HEIC.webp"
   },
   {
     "id": "DSCF1730.JPG",
@@ -258,8 +250,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_2147_Original.JPG.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_2147_Original.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_2147_Original.JPG.webp"
   },
   {
     "id": "IMG_6888.HEIC",
@@ -292,8 +283,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_6487.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_6487.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_6487.HEIC.webp"
   },
   {
     "id": "DSCF1188.JPG",
@@ -326,8 +316,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/IMG_7751.HEIC.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/IMG_7751.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_7751.HEIC.webp"
   },
   {
     "id": "IMG_3663.HEIC",
@@ -349,8 +338,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/IMG_6426.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/IMG_6426.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_6426.JPG.webp"
   },
   {
     "id": "IMG_6425.JPG",
@@ -394,8 +382,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_3826.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_3826.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_3826.HEIC.webp"
   },
   {
     "id": "IMG_0457.HEIC",
@@ -417,8 +404,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_3415.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_3415.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_3415.HEIC.webp"
   },
   {
     "id": "DSCF0874_SnapseedCopy.jpg",
@@ -451,8 +437,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_2274.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_2274.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_2274.HEIC.webp"
   },
   {
     "id": "IMG_2228.PNG",
@@ -474,8 +459,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/IMG_2452.HEIC.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/IMG_2452.HEIC.webp",
-    "stackWithNext": true
+    "full": "/static/photography/full/IMG_2452.HEIC.webp"
   },
   {
     "id": "DSCF1032.JPG",
@@ -497,8 +481,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_2567.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_2567.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_2567.HEIC.webp"
   },
   {
     "id": "IMG_7745.HEIC",
@@ -531,8 +514,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF0960.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF0960.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF0960.JPG.webp"
   },
   {
     "id": "DSCF1917.JPG",
@@ -565,8 +547,7 @@
     "previewWidth": 800,
     "small": "/static/photography/small/DSCF1146.JPG.webp",
     "smallWidth": 427,
-    "full": "/static/photography/full/DSCF1146.JPG.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/DSCF1146.JPG.webp"
   },
   {
     "id": "DSCF1039.JPG",
@@ -588,8 +569,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_2466.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_2466.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_2466.HEIC.webp"
   },
   {
     "id": "IMG_2491.HEIC",
@@ -611,8 +591,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/DSCF0996.JPG.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/DSCF0996.JPG.webp",
-    "stackWithNext": true
+    "full": "/static/photography/full/DSCF0996.JPG.webp"
   },
   {
     "id": "IMG_2527.HEIC",
@@ -634,8 +613,7 @@
     "previewWidth": 1200,
     "small": "/static/photography/small/IMG_1061.HEIC.webp",
     "smallWidth": 640,
-    "full": "/static/photography/full/IMG_1061.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_1061.HEIC.webp"
   },
   {
     "id": "IMG_6848.HEIC",
@@ -657,8 +635,7 @@
     "previewWidth": 900,
     "small": "/static/photography/small/IMG_6583.HEIC.webp",
     "smallWidth": 480,
-    "full": "/static/photography/full/IMG_6583.HEIC.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_6583.HEIC.webp"
   },
   {
     "id": "IMG_1840.HEIC",
@@ -702,7 +679,6 @@
     "previewWidth": 873,
     "small": "/static/photography/small/IMG_0828.jpg.webp",
     "smallWidth": 465,
-    "full": "/static/photography/full/IMG_0828.jpg.webp",
-    "rowEnd": true
+    "full": "/static/photography/full/IMG_0828.jpg.webp"
   }
 ]
