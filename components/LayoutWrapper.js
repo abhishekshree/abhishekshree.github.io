@@ -12,7 +12,7 @@ export default function LayoutWrapper({ children }) {
   return (
     <div
       className={`mx-auto flex min-h-screen flex-col px-5 sm:px-6 ${
-        isPhotography ? 'photography-layout' : 'max-w-[808px]'
+        isPhotography ? 'photography-layout' : 'max-w-[896px] lg:has-[.post-layout]:max-w-[1008px]'
       }`}
     >
       <a href="#main" className="sr-only focus:not-sr-only">
