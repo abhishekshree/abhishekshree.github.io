@@ -1,0 +1,15 @@
+# Abhishek Shree
+
+I’m Abhishek Shree, a quant at QRT and an IITK grad. I work with derivatives, particularly options, and write a fair bit of Rust.
+
+## Work
+
+- Work experience: https://abhishekshree.xyz/work
+- Writing: https://abhishekshree.xyz/blog
+- Optimisation: https://abhishekshree.xyz/ugp
+- Photography: https://abhishekshree.xyz/art
+
+## Contact
+
+- Email: abhishek.shree@outlook.com
+- Contact page: https://abhishekshree.xyz/contact

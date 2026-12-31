@@ -16,6 +16,7 @@ function personJsonLd() {
     '@type': 'Person',
     name: siteMetadata.author,
     url: siteMetadata.siteUrl,
+    description: siteMetadata.description,
     image: `${siteMetadata.siteUrl}${siteMetadata.image}`,
     sameAs: [
       siteMetadata.github,
