@@ -1,0 +1,52 @@
+---
+title: 'Intent-Driven Development (Destruction?)'
+date: '2027-01-01'
+tags: ['cybersecurity', 'AI', 'security']
+draft: false
+summary: 'Talk is cheap. Code is cheaper. What the hell were you trying to do?'
+images: []
+---
+
+Eight months ago, I wrote a rather speculative blog about the economics of cybersecurity. I did some questionable math, asked Claude whether humanity was screwed, and went about my life.
+
+Anyway, Virginia just activated the National Guard.
+
+For a cyberattack.
+
+Okay, [multiple cyberattacks](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf). I was going through the executive order and apparently even the Department of Wildlife Resources was affected. Wildlife? There can't be any ulterior motives or secrets in that department fs.
+
+Back home, [entities regulated by the RBI reported 384 cybersecurity incidents](https://upstox.com/news/business-news/latest-updates/cyber-incidents-at-banks-financial-institutions-surge-to-384-in-2026-losses-cross-419-crore/article-205819/) by December 21, up from 181 in all of 2025. The losses went from ₹76.08 crore to ₹419.23 crore. What's crazier is how much this has scared the generation above us. My mom wants to withdraw all her money from the bank and keep it at home (oops, location revealed).
+
+"Thanks to AI, cyberattacks in India have more than doubled in a year" would've been a fairly convenient way of telling you [I almost cooked in April](https://abhishekshree.xyz/blog/cybersecurity-needs-a-new-definition) :P
+
+Except I have no clue how many of these 384 incidents had anything to do with AI.
+
+I'm considerably more worried about the state of the internet than I was in April and considerably less confident about how much of what I'm reading about it is actually true.
+
+## How screwed are we exactly?
+
+Every time I read that a quantum computer can break some encryption scheme in a matter of minutes, I have a very stupid question. Do you happen to have the machine on which you intend to run this? The "sufficiently powerful" bit conveniently disappears somewhere between the paper and the tweet. By the time it reaches me somebody's already figured out how much it'll cost to protect me from it.
+
+I have a similar problem with Anthropic's cybersecurity announcements. Not saying the results are wrong or anything, but is the intention to spread awareness or very conveniently slide this information in pre-IPO? There's a thin line and I think Anthropic is always on the other side.
+
+I'm quite sold on the [Dead Internet Theory](https://en.wikipedia.org/wiki/Dead_Internet_theory) at this point. Back in 2024 [OpenAI wrote about people generating replies to their own posts](https://openai.com/index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations/). Apparently they had very little luck getting actual people to engage with them. I think you can screw up a cybersecurity discussion just fine without a single human being replying. Imagine going through the replies to figure out if anyone else has been able to reproduce the results and it's the same guy replying to himself from 15 accounts.
+
+## "Analytics"
+
+OpenAI joined the spyware race as well. [This guy checked what Codex Desktop was sending to OpenAI](https://github.com/openai/codex/issues/71902). He'd disabled analytics. At the end of the turn, off went his Git diff as part of analytics, including changes he'd made **before** he'd asked Codex to do anything. [OpenAI said](https://x.com/thsottiaux/status/2138705110570336332) a bug let Git diffs bypass the analytics checks. They've since disabled the feature and said they're dropping these events on the server (would've preferred dropping them on my laptop xD).
+
+Around the same time [Claude Desktop was collecting details about people's security settings and VPN usage](https://www.livemint.com/companies/anthropic-pulls-hidden-tracking-code-after-user-backlash-11798655802834.html). Anthropic said it was trying to catch people creating accounts in bulk and reselling them. The company says the experiment didn't access chats or documents and has since been disabled.
+
+Had I quietly shipped something that went about figuring out what security settings you had on your machine and sent them over to me, I'm fairly certain a bunch of you would've called it spyware. How many accounts do I need to have on my SaaS product before I can call it an experiment?
+
+[TLS](https://www.rfc-editor.org/rfc/rfc8446.html) could've done its job perfectly well here. Nobody on the way gets to read my Git diff. I was worried about somebody intercepting it and Codex very conveniently sent it over to OpenAI as analytics.
+
+![Two stick figures revisit an old programming joke. Talk is cheap. Show me the code. Buried in printouts, they reconsider. Code is cheaper. What the hell were you trying to do?](/static/images/code-is-cheaper.png)
+
+## Show me the intent
+
+The most interesting bit of OpenAI's response was buried towards the end. They're reworking how these settings are handled so individual features can't bypass them. So are you telling me you are not able to keep up with what you ship? Are things so orthognal now? We're building software factories to churn out code faster than any of us can read it. Now a bunch of 500 engineers are not able to figure out what ALL features are shipped, and one of the sloppy ones now reads my code in patches.
+
+That's where I'd start rethinking cybersecurity. When I tell you what my software is supposed to do, I'd like to be able to show you what stops it from doing anything else. Preferably something slightly more convincing than a paragraph in my AGENTS.md. Particularly interested in formally verified software and how that panes out maybe.
+
+We're figuring out how to build software without involving people and apparently we can have entire discussions on the internet without involving them either. If I can't trust the software and the internet's already dead, who are we building all this for?
